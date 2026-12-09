@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sayang💙</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #dff3ff, #91cfff, #c5e7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    color: #17466d;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    animation: float 5s infinite ease-in-out;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-25px) rotate(20deg); }
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 85vh;
+    background: rgba(255,255,255,0.88);
+    border-radius: 30px;
+    padding: clamp(30px, 6vw, 70px);
+    box-shadow: 0 15px 45px rgba(30, 100, 150, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    animation: fade 0.6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small-title {
+    font-size: clamp(17px, 2.5vw, 23px);
+    letter-spacing: 4px;
+    color: #5599c9;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    color: #17649a;
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(35px, 6vw, 58px);
+    color: #247bb1;
+    margin-bottom: 30px;
+}
+
+p {
+    font-size: clamp(20px, 2.8vw, 27px);
+    line-height: 2;
+    max-width: 850px;
+    margin: 0 auto 25px;
+    color: #426d8d;
+}
+
+.heart {
+    font-size: clamp(45px, 8vw, 75px);
+    margin: 20px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    background: #398bc4;
+    color: white;
+    padding: 17px 35px;
+    border-radius: 35px;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(40, 120, 180, 0.2);
+}
+
+button:hover {
+    background: #17649a;
+    transform: translateY(-3px);
+}
+
+.page-number {
+    margin-top: 30px;
+    font-size: 17px;
+    color: #78a9cc;
+}
+
+/* SPARKLE SUPER MERIAH */
+.sparkle-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.sparkle {
+    position: absolute;
+    top: -40px;
+    animation: sparkleFall linear infinite;
+    text-shadow:
+        0 0 5px white,
+        0 0 15px #8ed8ff,
+        0 0 25px #55aaff;
+}
+
+@keyframes sparkleFall {
+    0% {
+        transform: translateY(-40px) rotate(0deg) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        transform: translateY(50vh) rotate(180deg) scale(1.4);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        min-height: 88vh;
+        border-radius: 22px;
+        padding: 35px 20px;
+    }
+
+    .small-title {
+        letter-spacing: 2px;
+    }
+
+    p {
+        line-height: 1.8;
+    }
+
+    .buttons {
+        margin-top: 25px;
+        gap: 12px;
+    }
+
+    button {
+        padding: 15px 25px;
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="sparkle-container" id="sparkles"></div>
+
+<div class="container">
+
+    <section class="page active">
+        <div class="small-title">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
+        <h1>Happy Birthday<br>Haikal Sayaanggg!</h1>
+        <div class="heart">💙</div>
+        <p>Website ini buat kamu, dilihat sampai halaman paling akhir ya sayang?</p>
+        <div class="buttons">
+            <button onclick="nextPage()">Buka Kejutanmu✨</button>
+        </div>
+        <div class="page-number">1 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL'S DAY</div>
+        <h2>Happy 17th Birthday!</h2>
+        <div class="heart">🎂</div>
+        <p>Selamat ulang tahun yang ke-17, Sayangg! Semoga di usia yang baru ini kamu selalu 
+            diberikan kebahagiaan, kesehatan, dan banyak hal baik dalam hidupmu.</p>
+        <p>Semoga semua impian yang kamu punya perlahan bisa menjadi kenyataan.</p>
+        <p>Aamiin YaAllah..</p>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+        <div class="page-number">2 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL'S DAY</div>
+        <h2>Harapanku Untukmu</h2>
+        <div class="heart">🌷</div>
+        <p>Semoga langkahmu selalu dimudahkan, urusanmu dilancarkan, dan hatimu selalu dipenuhi rasa syukur.</p>
+        <p>Jangan pernah berhenti bermimpi. Kamu punya banyak kesempatan untuk menjadi seseorang yang lebih hebat.</p>
+        <p>SEMANGAATTT YAA SAYANGGG KUUU</p>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+        <div class="page-number">3 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL'S DAY</div>
+        <h2>Dear Haikal</h2>
+        <div class="heart">💌</div>
+        <p>Aku mau kamu tau, kalau aku sangat bersyukur dengan kehadiranmu di hidupku</p>
+        <p>Terima kasih sudah menjadi bagian terindah dari hari-hariku.</p>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+        <div class="page-number">4 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL'S DAY</div>
+        <h2>Terimakasih Untuk Segalanya</h2>
+        <div class="heart">🤍</div>
+        <p>Terima kasih untuk setiap cerita, tawa, perhatian, dan waktu yang sudah kamu berikan untukku.</p>
+        <p>Hal-hal sederhana yang kita lewati semoga selalu menjadi kenangan yang indah dikehidupanmu.</p>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+        <div class="page-number">5 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL'S DAY</div>
+        <h2>Seseorang Favoritku</h2>
+        <div class="heart">💙</div>
+        <p>Di antara banyak orang yang datang dan pergi, aku bersyukur bisa mengenal seseorang seperti kamu.</p>
+        <p>Tetaplah menjadi Haikal yang aku kenal. Jangan lupa untuk selalu menghargai dirimu sendiri ya sayang.</p>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+        <div class="page-number">6 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL'S DAY</div>
+        <h2>Tetaplah Tersenyum!</h2>
+        <div class="heart">🌟</div>
+        <p>Kalau suatu hari nanti semuanya terasa berat, jangan lupa bahwa kamu sudah melewati banyak hal sampai hari ini.</p>
+        <p>Istirahatlah jika lelah, tetapi jangan menyerah pada impianmu.</p>
+        <p>Jika dunia mu terasa berat jangan lupa bahwa ada aku di sini, cerita semua ke aku yaa..</p>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+        <div class="page-number">7 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL'S DAY</div>
+        <h2>Kenangan Indah</h2>
+        <div class="heart">🦋</div>
+        <p>Setiap momen punya ceritanya sendiri. Ada tawa, obrolan sederhana, dan kenangan kecil yang mungkin terlihat biasa, tetapi tetap berarti.</p>
+        <p>Semoga masih banyak cerita indah yang bisa kita buat bersama sama.</p>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+        <div class="page-number">8 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL'S DAY</div>
+        <h2>Isi Hatiku</h2>
+        <div class="heart">💗</div>
+        <p>Di hari spesialmu ini, aku hanya ingin kamu bahagia. Semoga kamu selalu dikelilingi orang-orang yang tulus menyayangimu.</p>
+        <p>Terus tumbuh, terus belajar, dan terus menjadi versi terbaik dari dirimu.</p>
+        <p>Aku bahagia bisa mengenal seseorang seperti kamu.</p>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="nextPage()">Next →</button>
+        </div>
+        <div class="page-number">9 / 10</div>
+    </section>
+
+    <section class="page">
+        <div class="small-title">HAIKAL's DAY</div>
+        <h1>Sekali Lagi,<br>Happy Birthday!</h1>
+        <div class="heart">💙✨</div>
+        <p>Selamat bertambah usia, Sayangg. Semoga tahun ini menjadi awal dari banyak kebahagiaan dan pencapaian baru.</p>
+        <p>Tetaplah sehat, tetaplah bahagia, dan tetaplah kuat. Kamu layak mendapatkan semua hal baik dalam hidup!</p>
+        <h2>Shintaa💙</h2>
+        <div class="buttons">
+            <button onclick="prevPage()">Back</button>
+            <button onclick="restart()">Read Again ↻</button>
+        </div>
+        <div class="page-number">10 / 10</div>
+    </section>
+
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+let sparkleInterval;
+
+function showPage(index) {
+    pages.forEach(page => page.classList.remove("active"));
+    pages[index].classList.add("active");
+    currentPage = index;
+
+    if (index === 9) {
+        createSparkles();
+    } else {
+        document.getElementById("sparkles").innerHTML = "";
+
+        if (sparkleInterval) {
+            clearInterval(sparkleInterval);
+        }
+    }
+}
+
+function nextPage() {
+    if (currentPage < pages.length - 1) {
+        showPage(currentPage + 1);
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        showPage(currentPage - 1);
+    }
+}
+
+function restart() {
+    showPage(0);
+}
+
+// Bintang latar belakang
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 35; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (10 + Math.random() * 20) + "px";
+    star.style.animationDelay = Math.random() * 5 + "s";
+    stars.appendChild(star);
+}
+
+// SPARKLE SUPER BANYAK
+function createSparkles() {
+    const container = document.getElementById("sparkles");
+    container.innerHTML = "";
+
+    if (sparkleInterval) {
+        clearInterval(sparkleInterval);
+    }
+
+    const symbols = ["✦", "✨", "✧", "💙", "❄", "⋆", "✴", "★"];
+    const colors = ["#ffffff", "#9edcff", "#55aaff", "#d8f2ff", "#b5dfff"];
+
+    function makeSparkle() {
+        for (let i = 0; i < 20; i++) {
+            const sparkle = document.createElement("div");
+
+            sparkle.className = "sparkle";
+            sparkle.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+            sparkle.style.left = Math.random() * 100 + "%";
+            sparkle.style.color = colors[Math.floor(Math.random() * colors.length)];
+            sparkle.style.fontSize = (15 + Math.random() * 35) + "px";
+            sparkle.style.animationDuration = (2 + Math.random() * 4) + "s";
+            sparkle.style.animationDelay = Math.random() * 1.5 + "s";
+
+            container.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 7000);
+        }
+    }
+
+    // Kemunculan awal yang ramai
+    for (let i = 0; i < 10; i++) {
+        makeSparkle();
+    }
+
+    // Sparkle terus bermunculan
+    sparkleInterval = setInterval(makeSparkle, 500);
+}
+</script>
+
+</body>
+</html>
